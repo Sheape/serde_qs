@@ -37,8 +37,8 @@ fn serialize_struct() {
         "\
          id=42&name=Acme&phone=12345&address[city]=Carrot+City&\
          address[street]=Special-Street*+No.+11&\
-         address[postcode]=12345&user_ids[0]=1&user_ids[1]=2&\
-         user_ids[2]=3&user_ids[3]=4"
+         address[postcode]=12345&user_ids[]=1&user_ids[]=2&\
+         user_ids[]=3&user_ids[]=4"
     );
 }
 
@@ -54,7 +54,7 @@ fn serialize_option() {
     let rec_params = qs::to_string(&query).unwrap();
     assert_eq!(rec_params, params);
 
-    let params = "vec[0]=1&vec[1]=2";
+    let params = "vec[]=1&vec[]=2";
     let query = Query {
         vec: Some(vec![1, 2]),
     };
@@ -222,7 +222,7 @@ fn test_serializer() {
         q.serialize(serializer).unwrap();
     }
 
-    assert_eq!(writer, b"a[0]=0&a[1]=1&b=b");
+    assert_eq!(writer, b"a[]=0&a[]=1&b=b");
     writer.clear();
 
     {
@@ -234,7 +234,7 @@ fn test_serializer() {
         q.serialize(serializer).unwrap();
     }
 
-    assert_eq!(writer, b"a[0]=3&a[1]=2&b=a");
+    assert_eq!(writer, b"a[]=3&a[]=2&b=a");
 }
 
 #[test]

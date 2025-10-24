@@ -485,7 +485,7 @@ impl<W: Write> ser::SerializeSeq for QsSeq<'_, W> {
         T: ser::Serialize + ?Sized,
     {
         let mut serializer = QsSerializer::new_from_ref(&mut self.0);
-        serializer.extend_key(&self.1.to_string());
+        serializer.extend_key("");
         self.1 += 1;
         value.serialize(serializer)
     }
